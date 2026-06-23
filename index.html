@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caca Serba Ada - Toko Sembako Online Lengkap & Hemat</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple-deep: #4A2840;     /* Ungu Tua (Text & Footer) */
+            --purple-main: #7B2CBF;     /* Ungu Aesthetic (Tombol & Aksen) */
+            --purple-light: #F3E8FF;    /* Ungu Soft (Background & Badge) */
+            --purple-glow: #E9D5FF;     /* Hover state & border */
+            --white: #FFFFFF;
+            --pure-bg: #FAFAFE;         /* Background utama */
+            --text-muted: #71717A;
+            --wa-green: #25D366;
+            --danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--pure-bg);
+            color: var(--purple-deep);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            box-shadow: 0 4px 20px rgba(123, 44, 191, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--purple-light);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--purple-deep);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--purple-main);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--purple-deep);
+            font-weight: 600;
+            transition: 0.3s ease;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple-main);
+        }
+
+        .cart-nav-btn {
+            background-color: var(--purple-light);
+            color: var(--purple-main);
+            border: none;
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .cart-nav-btn:hover {
+            background-color: var(--purple-main);
+            color: var(--white);
+        }
+
+        .cart-count {
+            background-color: var(--purple-deep);
+            color: var(--white);
+            font-size: 12px;
+            padding: 2px 7px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, var(--purple-light) 0%, var(--white) 100%);
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .badge {
+            background-color: var(--white);
+            color: var(--purple-main);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(123, 44, 191, 0.05);
+            border: 1px solid var(--purple-glow);
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero-text h1 span {
+            color: var(--purple-main);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .btn-primary {
+            background-color: var(--purple-main);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(123, 44, 191, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--purple-deep);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 0.8;
+            height: 380px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(74, 40, 64, 0.06);
+            border: 4px solid var(--white);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* KATALOG PRODUK SEMBAKO */
+        .products-section {
+            padding: 80px 8% 40px 8%;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid rgba(233, 213, 255, 0.4);
+            border-radius: 24px;
+            overflow: hidden;
+            padding: 18px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(123, 44, 191, 0.06);
+            border-color: var(--purple-glow);
+        }
+
+        .product-img-container {
+            background-color: var(--pure-bg);
+            height: 180px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .product-card:hover .product-img-container img {
+            transform: scale(1.05);
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: var(--purple-main);
+            background-color: var(--purple-light);
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            min-height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--purple-deep);
+            margin-bottom: 15px;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            background-color: var(--white);
+            border: 1px solid var(--purple-main);
+            color: var(--purple-main);
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-size: 14px;
+        }
+
+        .add-cart-btn:hover {
+            background-color: var(--purple-main);
+            color: var(--white);
+        }
+
+        /* AREA KERANJANG BELANJA */
+        .cart-section {
+            background-color: var(--white);
+            border-top: 2px solid var(--purple-light);
+            padding: 60px 8%;
+        }
+
+        .cart-wrapper {
+            background-color: var(--pure-bg);
+            border-radius: 24px;
+            border: 1px solid var(--purple-glow);
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #E4E4E7;
+        }
+
+        .cart-item-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .cart-item-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            background-color: var(--white);
+            border: 1px solid #D4D4D8;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--purple-light);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .cart-total-box {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+            border-top: 2px dashed var(--purple-glow);
+            padding-top: 20px;
+        }
+
+        .checkout-wa-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--wa-green);
+            color: var(--white);
+            padding: 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checkout-wa-btn:hover {
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .empty-cart-text {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--purple-deep);
+            color: var(--white);
+            padding: 60px 8% 40px 8%;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .footer-info p {
+            color: #D4D4D8;
+            font-size: 14px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 13px;
+            color: #A1A1AA;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Caca<span>SerbaAda.</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#katalog-sembako">Katalog Sembako</a></li>
+            <li><a href="#keranjang">Keranjang</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-nav-btn" onclick="location.href='#keranjang'">
+                🛒 Keranjang <span class="cart-count" id="cart-count-badge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">Sembako Lengkap & Hemat</span>
+            <h1>Belanja Sembako Rumah Tangga <span>Jadi Lebih Praktis</span></h1>
+            <p>Penuhi kebutuhan dapur keluarga Anda mulai dari beras premium, minyak goreng, gula, kopi, hingga telur ayam segar. Pilih produknya, kumpulkan di keranjang, dan pesan instan via WhatsApp.</p>
+            <a href="#katalog-sembako" class="btn-primary">Jelajahi Katalog</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://blog.pengajartekno.co.id/wp-content/uploads/2023/09/Foto-Toko-Sembako-1.jpg" alt="Stok Toko Sembako">
+        </div>
+    </section>
+
+    <section class="products-section" id="katalog-sembako">
+        <h2 class="section-title">Koleksi Sembako Utama</h2>
+        <p class="section-subtitle">Stok kebutuhan pokok segar harian langsung untuk dapur Anda.</p>
+        
+        <div class="product-grid">
+            <div class="product-card" data-id="1" data-name="Gula Pasir Putih Premium 1kg" data-price="17500">
+                <div>
+                    <div class="product-img-container">
+                        <img src="https://cdn.kibrispdr.org/data/611/gula-pasir-png-2.jpg" alt="Gula Pasir">
+                    </div>
+                    <div class="product-category">Gula</div>
+                    <div class="product-title">Gula Pasir Putih Kristal Murni Premium - 1kg</div>
+                </div>
+                <div>
+                    <div class="product-price">Rp 17.500</div>
+                    <button class="add-cart-btn" onclick="addToCart(1)">➕ Ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="2" data-name="Kopi Bubuk Asli 250g" data-price="24000">
+                <div>
+                    <div class="product-img-container">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.hj_S9n67JflB87vsSVdIjwHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kopi Bubuk">
+                    </div>
+                    <div class="product-category">Kopi & Teh</div>
+                    <div class="product-title">Kopi Bubuk Hitam Tradisional Murni Robustka - 250g</div>
+                </div>
+                <div>
+                    <div class="product-price">Rp 24.000</div>
+                    <button class="add-cart-btn" onclick="addToCart(2)">➕ Ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="3" data-name="Minyak Goreng Pouch 2L" data-price="36500">
+                <div>
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=500&auto=format&fit=crop" alt="Minyak Goreng">
+                    </div>
+                    <div class="product-category">Minyak Goreng</div>
+                    <div class="product-title">Minyak Goreng Kelapa Sawit Refill Pouch - 2 Liter</div>
+                </div>
+                <div>
+                    <div class="product-price">Rp 36.500</div>
+                    <button class="add-cart-btn" onclick="addToCart(3)">➕ Ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="4" data-name="Beras Premium Cianjur 5kg" data-price="78000">
+                <div>
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=500&auto=format&fit=crop" alt="Beras Premium">
+                    </div>
+                    <div class="product-category">Beras</div>
+                    <div class="product-title">Beras Pandan Wangi Premium Cianjur Setra Ramos - 5kg</div>
+                </div>
+                <div>
+                    <div class="product-price">Rp 78.000</div>
+                    <button class="add-cart-btn" onclick="addToCart(4)">➕ Ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="5" data-name="Telur Ayam Negeri 1kg" data-price="28000">
+                <div>
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1516448620398-c5f44bf9f441?q=80&w=500&auto=format&fit=crop" alt="Telur Ayam">
+                    </div>
+                    <div class="product-category">Telur & Protein</div>
+                    <div class="product-title">Telur Ayam Negeri Fresh & Segar Pilihan - 1kg</div>
+                </div>
+                <div>
+                    <div class="product-price">Rp 28.000</div>
+                    <button class="add-cart-btn" onclick="addToCart(5)">➕ Ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="6" data-name="Mie Instan Goreng (Paket 5 Pcs)" data-price="15000">
+                <div>
+                    <div class="product-img-container">
+                        <img src="https://down-id.img.susercontent.com/file/d39e6c37a28ee6cafd7c553ebae0ddba" alt="Mie Instan">
+                    </div>
+                    <div class="product-category">Mie Instan</div>
+                    <div class="product-title">Paket Hemat Mie Instan Goreng Rasa Spesial (5 Pcs)</div>
+                </div>
+                <div>
+                    <div class="product-price">Rp 15.000</div>
+                    <button class="add-cart-btn" onclick="addToCart(6)">➕ Ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cart-section" id="keranjang">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">🛒 Ringkasan Belanjaan Anda</h2>
+        
+        <div class="cart-wrapper">
+            <div id="cart-items-container">
+                <p class="empty-cart-text">Keranjang masih kosong. Yuk, pilih kebutuhan pokok Anda di atas!</p>
+            </div>
+            
+            <div class="cart-total-box">
+                <span>Total Estimasi:</span>
+                <span id="cart-total-price">Rp 0</span>
+            </div>
+
+            <button class="checkout-wa-btn" onclick="checkoutWhatsApp()">
+                💬 Kirim Daftar Belanja ke WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Caca Serba Ada</h3>
+                <p>Penyedia kebutuhan pokok sembako harian berkualitas, bumbu dapur, dan kebutuhan rumah tangga terpercaya dengan pelayanan ramah.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Toko Sembako Caca Serba Ada. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ⚙️ GANTI DENGAN NOMOR WA TOKO ANDA (Wajib pakai kode negara 62 di depan)
+        const nomorWhatsApp = "6281234567890"; 
+
+        let cart = [];
+
+        function addToCart(productId) {
+            const productCard = document.querySelector(`.product-card[data-id="${productId}"]`);
+            const name = productCard.getAttribute('data-name');
+            const price = parseInt(productCard.getAttribute('data-price'));
+
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: name,
+                    price: price,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(productId, amount) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += amount;
+                if (cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function deleteItem(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalBadge = document.getElementById('cart-count-badge');
+            const totalPriceText = document.getElementById('cart-total-price');
+            
+            let totalItems = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            totalBadge.innerText = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="empty-cart-text">Keranjang masih kosong. Yuk, pilih kebutuhan pokok Anda di atas!</p>`;
+                totalPriceText.innerText = 'Rp 0';
+                return;
+            }
+
+            let htmlContent = '';
+            let totalHarga = 0;
+
+            cart.forEach(item => {
+                let subTotal = item.price * item.qty;
+                totalHarga += subTotal;
+
+                htmlContent += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>${formatRupiah(item.price)} x ${item.qty} = <b>${formatRupiah(subTotal)}</b></p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            <button class="delete-btn" onclick="deleteItem(${item.id})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = htmlContent;
+            totalPriceText.innerText = formatRupiah(totalHarga);
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert('Keranjang Anda kosong, silakan pilih produk terlebih dahulu.');
+                return;
+            }
+
+            let formatPesan = `Halo Caca Serba Ada, saya mau memesan sembako berikut:\n\n`;
+            let totalHarga = 0;
+
+            cart.forEach((item, index) => {
+                let subTotal = item.price * item.qty;
+                totalHarga += subTotal;
+                formatPesan += `${index + 1}. *${item.name}*\n`;
+                formatPesan += `    Jumlah: ${item.qty}x \n`;
+                formatPesan += `    Subtotal: ${formatRupiah(subTotal)}\n\n`;
+            });
+
+            formatPesan += `-----------------------------------\n`;
+            formatPesan += `💰 *Total Estimasi:* ${formatRupiah(totalHarga)}\n\n`;
+            formatPesan += `Apakah semua barang di atas ready stok?`;
+
+            window.open(`https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(formatPesan)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
